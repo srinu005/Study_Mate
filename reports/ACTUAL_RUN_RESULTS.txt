@@ -1,0 +1,160 @@
+FINAL AUTOMATED VALIDATION
+
+[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                             [100%][0m
+[32m[32m[1m12 passed[0m[32m in 0.09s[0m[0m
+
+> studymate-week4-fullstack@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: makeApiUrl joins base and path without duplicate slashes
+ok 1 - makeApiUrl joins base and path without duplicate slashes
+  ---
+  duration_ms: 0.626127
+  type: 'test'
+  ...
+# Subtest: buildHeaders adds bearer token and preserves custom headers
+ok 2 - buildHeaders adds bearer token and preserves custom headers
+  ---
+  duration_ms: 0.304632
+  type: 'test'
+  ...
+# Subtest: buildHeaders works without authentication
+ok 3 - buildHeaders works without authentication
+  ---
+  duration_ms: 0.869814
+  type: 'test'
+  ...
+# Subtest: parseApiError reads FastAPI detail
+ok 4 - parseApiError reads FastAPI detail
+  ---
+  duration_ms: 0.192735
+  type: 'test'
+  ...
+# Subtest: parseApiError falls back to status when body is not JSON
+ok 5 - parseApiError falls back to status when body is not JSON
+  ---
+  duration_ms: 0.144342
+  type: 'test'
+  ...
+# Subtest: parseApiError returns null for success
+ok 6 - parseApiError returns null for success
+  ---
+  duration_ms: 0.108324
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69.25322
+
+>>> /opt/pyvenv/bin/python -m pytest -q tests/test_services_and_validation.py tests/test_api_contract.py  [cwd=/mnt/data/StudyMate_Week5_Redone/StudyMate_Week4_FullStack/backend]
+
+>>> npm test  [cwd=/mnt/data/StudyMate_Week5_Redone/StudyMate_Week4_FullStack/frontend]
+
+Week 5 test run: PASSED
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/spreadsheet_warmup.py", line 720, in _warm_feature_flows
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/spreadsheet_warmup.py", line 704, in _warm_collaboration_flows
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/generated/interface/models.py", line 32317, in hydrate_crdt_from_proto
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/rpc/remote.py", line 749, in __call__
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/rpc/client.py", line 150, in call
+artifact_tool.rpc.client.RemoteError: hydrateCrdtFromProto requires an empty collaborative document.
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/spreadsheet_warmup.py", line 720, in _warm_feature_flows
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/spreadsheet_warmup.py", line 704, in _warm_collaboration_flows
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/generated/interface/models.py", line 32317, in hydrate_crdt_from_proto
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/rpc/remote.py", line 749, in __call__
+  File "/tmp/tmp.L2TH2Y5coc/artifact_tool_v2-2.8.22/artifact_tool/rpc/client.py", line 150, in call
+artifact_tool.rpc.client.RemoteError: hydrateCrdtFromProto requires an empty collaborative document.
+
+Direct frontend test exit=0
+
+> studymate-week4-fullstack@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: makeApiUrl joins base and path without duplicate slashes
+ok 1 - makeApiUrl joins base and path without duplicate slashes
+  ---
+  duration_ms: 0.780847
+  type: 'test'
+  ...
+# Subtest: buildHeaders adds bearer token and preserves custom headers
+ok 2 - buildHeaders adds bearer token and preserves custom headers
+  ---
+  duration_ms: 0.222806
+  type: 'test'
+  ...
+# Subtest: buildHeaders works without authentication
+ok 3 - buildHeaders works without authentication
+  ---
+  duration_ms: 0.889382
+  type: 'test'
+  ...
+# Subtest: parseApiError reads FastAPI detail
+ok 4 - parseApiError reads FastAPI detail
+  ---
+  duration_ms: 0.192059
+  type: 'test'
+  ...
+# Subtest: parseApiError falls back to status when body is not JSON
+ok 5 - parseApiError falls back to status when body is not JSON
+  ---
+  duration_ms: 0.146279
+  type: 'test'
+  ...
+# Subtest: parseApiError returns null for success
+ok 6 - parseApiError returns null for success
+  ---
+  duration_ms: 0.10301
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.055037
+
+
+Frontend build exit=127
+
+> studymate-week4-fullstack@1.0.0 build
+> vite build
+
+
+sh: 1: vite: Permission denied
+
+
+Profiler exit=0
+         55002 function calls in 0.014 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.014    0.014 /mnt/data/StudyMate_Week5_Redone/StudyMate_Week4_FullStack/performance/profile_services.py:6(workload)
+     5000    0.010    0.000    0.013    0.000 /mnt/data/StudyMate_Week5_Redone/StudyMate_Week4_FullStack/backend/app/services.py:1(generate_questions)
+    50000    0.003    0.000    0.003    0.000 {built-in method builtins.len}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+
+
+
+Compileall exit=0

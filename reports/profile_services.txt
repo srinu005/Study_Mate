@@ -1,0 +1,11 @@
+         55002 function calls in 0.014 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.014    0.014 /mnt/data/StudyMate_Week5_Redone/StudyMate_Week4_FullStack/performance/profile_services.py:6(workload)
+     5000    0.010    0.000    0.013    0.000 /mnt/data/StudyMate_Week5_Redone/StudyMate_Week4_FullStack/backend/app/services.py:1(generate_questions)
+    50000    0.003    0.000    0.003    0.000 {built-in method builtins.len}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+

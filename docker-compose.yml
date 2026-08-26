@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: studymate
+      POSTGRES_USER: studymate
+      POSTGRES_PASSWORD: studymate_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - studymate_db:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://studymate:studymate_dev_password@db:5432/studymate
+      JWT_SECRET: local-dev-only-change-me
+      ACCESS_TOKEN_EXPIRE_MINUTES: "60"
+      CORS_ORIGINS: http://localhost:5173
+      AI_PROVIDER: mock
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+
+volumes:
+  studymate_db:
