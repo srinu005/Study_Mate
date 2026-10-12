@@ -12,7 +12,12 @@ export async function parseApiError(response) {
   if (!response || response.ok) return null;
   try {
     const data = await response.json();
-    return data?.detail || data?.message || `Request failed (${response.status})`;
+    const d = data?.detail;
+    if (Array.isArray(d)) {
+      const msgs = d.map(x => (x?.msg || "").replace(/^Value error, /, "")).filter(Boolean);
+      if (msgs.length) return msgs.join(". ");
+    }
+    return (typeof d === "string" && d) || data?.message || `Request failed (${response.status})`;
   } catch {
     return `Request failed (${response.status})`;
   }

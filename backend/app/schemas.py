@@ -1,11 +1,29 @@
 from datetime import date, datetime
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 class UserCreate(BaseModel):
     name:str=Field(min_length=2,max_length=120)
     email:EmailStr
     password:str=Field(min_length=8,max_length=128)
     role:str=Field(default="student", pattern="^(student|teacher)$")
+
+    @field_validator("name")
+    @classmethod
+    def clean_name(cls,v:str)->str:
+        v=" ".join(v.split())
+        if len(v)<2: raise ValueError("Name must be at least 2 characters")
+        return v
+
+    @field_validator("email")
+    @classmethod
+    def lower_email(cls,v:str)->str: return v.strip().lower()
+
+    @field_validator("password")
+    @classmethod
+    def strong_password(cls,v:str)->str:
+        if not any(c.isalpha() for c in v) or not any(c.isdigit() for c in v):
+            raise ValueError("Password must contain at least one letter and one number")
+        return v
 class UserOut(BaseModel):
     model_config=ConfigDict(from_attributes=True)
     id:int; name:str; email:EmailStr; role:str; created_at:datetime

@@ -32,3 +32,8 @@ test("parseApiError falls back to status when body is not JSON", async ()=>{
 test("parseApiError returns null for success", async ()=>{
   assert.equal(await parseApiError({ok:true,status:200}),null);
 });
+
+test("parseApiError turns FastAPI validation arrays into readable text", async ()=>{
+  const response={ok:false,status:422,json:async()=>({detail:[{msg:"Value error, Password must contain at least one letter and one number"},{msg:"value is not a valid email address"}]})};
+  assert.equal(await parseApiError(response),"Password must contain at least one letter and one number. value is not a valid email address");
+});

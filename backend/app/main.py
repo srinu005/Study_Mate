@@ -12,7 +12,9 @@ async def lifespan(app):
     yield
 
 app=FastAPI(title="StudyMate API",version="1.0.0",description="REST API for the StudyMate personalized learning platform.", lifespan=lifespan)
-app.add_middleware(CORSMiddleware,allow_origins=["*"],allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
+import os
+_origins=[o.strip() for o in os.getenv("CORS_ORIGINS","*").split(",") if o.strip()] or ["*"]
+app.add_middleware(CORSMiddleware,allow_origins=_origins,allow_credentials=_origins!=["*"],allow_methods=["*"],allow_headers=["*"])
 app.include_router(auth.router,prefix="/api/v1")
 app.include_router(courses.router,prefix="/api/v1")
 app.include_router(quizzes.router,prefix="/api/v1")
